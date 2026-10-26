@@ -1,0 +1,6 @@
+.card { min-inline-size:0; padding:1rem 1.125rem; border:1px solid var(--campaign-line,var(--os-line,#d8dce1)); border-radius:11px; background:var(--campaign-paper,var(--os-paper,#fffdfa)); color:var(--campaign-ink,var(--os-ink,#1b2e47)); font-family:var(--campaign-font-body,var(--os-font-body,system-ui)); }
+.meta { display:flex; flex-wrap:wrap; gap:.25rem 1rem; margin-block-end:.5rem; color:var(--campaign-muted,var(--os-muted,#526176)); font-size:.75rem; line-height:1.5; }
+.card h3 { margin:0 0 .5rem; font:650 1.0625rem/1.35 var(--campaign-font-body,var(--os-font-body,system-ui)); letter-spacing:-.015em; overflow-wrap:anywhere; }
+.card > p { margin:0; max-inline-size:68ch; color:var(--campaign-muted,var(--os-muted,#526176)); font-size:.9375rem; line-height:1.65; white-space:pre-line; overflow-wrap:anywhere; }
+@media(max-width:48rem) { .card { padding:.9375rem; } }
+@media(forced-colors:active) { .card { border-color:CanvasText; background:Canvas; color:CanvasText; } .meta,.card > p { color:CanvasText; } }

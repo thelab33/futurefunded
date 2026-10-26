@@ -1,0 +1,37 @@
+.section {
+  padding: var(--campaign-section-space, 1.5rem) var(--campaign-gutter);
+  background: var(--campaign-stage);
+  border-block-start: 1px solid var(--campaign-line);
+  color: var(--campaign-ink);
+}
+.inner {
+  display: grid;
+  grid-template-columns: minmax(10rem, .32fr) minmax(0, 1fr);
+  gap: .875rem clamp(1rem, 2vw, 2rem);
+  max-inline-size: calc(var(--campaign-max) - 2 * var(--campaign-gutter));
+  margin-inline: auto;
+}
+.heading p { margin: 0 0 .4rem; color: var(--campaign-recognition-ink); font-size: .6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.heading h2 { margin: 0; font: 400 var(--campaign-section-title, 1.75rem)/1.2 var(--campaign-font-display); letter-spacing: -.025em; text-wrap: balance; }
+.older p { margin: 0; max-inline-size: 68ch; color: var(--campaign-muted); font-size: .9375rem; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; }
+.older { grid-column: 2; min-inline-size: 0; }
+.older summary { display: flex; align-items: center; gap: .75rem; min-block-size: 44px; color: var(--campaign-ink); font-size: .8125rem; font-weight: 650; cursor: pointer; }
+.older summary::after { content: "+"; margin-inline-start: auto; font-size: 1.125rem; }
+.older[open] > summary::after { content: "−"; }
+.older ol { display: grid; gap: 1rem; list-style: none; padding: .5rem 0 0; margin: 0; }
+.older li { border-block-start: 1px solid var(--campaign-line); padding-block-start: .875rem; }
+.older time { color: var(--campaign-muted); font-size: .75rem; }
+.older h3 { margin: .3rem 0; font: 650 .9375rem/1.4 var(--campaign-font-body); }
+.share { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: .75rem; min-block-size: 44px; padding: .5rem .875rem; border: 1px solid var(--campaign-line); border-radius: 7px; background: var(--campaign-paper); color: var(--campaign-ink); font-size: .8125rem; font-weight: 650; cursor: pointer; }
+.share:hover { border-color: var(--campaign-ink); }
+.share:focus-visible,.older summary:focus-visible { outline: 3px solid var(--campaign-focus); outline-offset: 4px; }
+@media (max-width: 48rem) {
+  .inner { grid-template-columns: minmax(0, 1fr); }
+  .older,.share { grid-column: 1; }
+}
+@media (forced-colors: active) {
+  .section,.older li { border-color: CanvasText; background: Canvas; color: CanvasText; }
+  .heading p,.meta,.older p,.older summary,.older time { color: CanvasText; }
+  .share { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
+  .share:focus-visible,.older summary:focus-visible { outline-color: Highlight; }
+}
