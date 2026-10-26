@@ -1,6 +1,7 @@
 "use client";
 
 import { createAuthClient } from "better-auth/react";
+import { CampaignUpdateCard } from "@/components/campaign/CampaignUpdateCard";
 import { PeoplePermissions } from "./PeoplePermissions";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
@@ -28,8 +29,8 @@ function updatedLabel(value: string) {
 
 const organizerAuthClient = createAuthClient();
 
-export function OrganizerStudio({ slug, organization, role, publicEnabled, previewMode = false }: {
-  slug: string; organization: string; role: "owner" | "publisher" | "editor"; publicEnabled: boolean; previewMode?: boolean;
+export function OrganizerStudio({ slug, organization, role, publicEnabled, journalPreviewUrl, previewMode = false }: {
+  slug: string; organization: string; role: "owner" | "publisher" | "editor"; publicEnabled: boolean; journalPreviewUrl?: string; previewMode?: boolean;
 }) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [form, setForm] = useState(blank);
@@ -52,6 +53,10 @@ export function OrganizerStudio({ slug, organization, role, publicEnabled, previ
   const listHeading = useRef<HTMLHeadingElement>(null);
   const base = `/api/organizer/${encodeURIComponent(slug)}/dispatch`;
   const canPublish = role !== "editor";
+  const localJournal = !previewMode && journalPreviewUrl === `/c/${encodeURIComponent(slug)}?studio=journal`;
+  const campaignHref = localJournal ? journalPreviewUrl! : `/c/${encodeURIComponent(slug)}`;
+  const publishedLabel = publicEnabled ? "Published" : localJournal ? "In local preview" : "In staging";
+  const publishLabel = publicEnabled ? "Publish" : localJournal ? "Publish to local preview" : "Move to staging";
   const original = editing ?? blank;
   const dirty = form.title !== original.title || form.summary !== original.summary || form.category !== original.category;
 
@@ -154,7 +159,7 @@ export function OrganizerStudio({ slug, organization, role, publicEnabled, previ
         {action:publish ? "publish" : "unpublish",version:entry.version});
       closeConfirmation();
       setNotice(publish
-        ? publicEnabled ? "Publication confirmed. This update is eligible for the public campaign." : "Moved to staging. The update remains hidden from supporters while the public connection is off."
+        ? publicEnabled ? "Publication confirmed. This update is eligible for the public campaign." : localJournal ? "Published to the signed-in local campaign preview. The public campaign is unchanged." : "Moved to staging. The update remains hidden from supporters while the public connection is off."
         : "Returned to a private draft. This update is not published.");
       await refresh();
     } catch (failure) { setError(failure instanceof Error ? failure.message : "Could not change publication."); }
@@ -194,7 +199,7 @@ export function OrganizerStudio({ slug, organization, role, publicEnabled, previ
     && `${entry.title} ${entry.summary}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   const blocked = previewMode || busy || loading || !loaded || uncertain;
   const nextDraft = entries.find(entry => entry.status === "draft");
-  const stagedStatus = publicEnabled ? "Public connection enabled" : "Public connection off";
+  const stagedStatus = publicEnabled ? "Public connection enabled" : localJournal ? "Local preview connected" : "Public connection off";
   const nextAction = !loaded ? "Load your updates" : dirty ? "Save your changes" : editing ? "Review your draft" : nextDraft ? "Review your saved draft" : "Write your first update";
   function proceedNext() {
     if (dirty || editing) {
@@ -213,7 +218,7 @@ export function OrganizerStudio({ slug, organization, role, publicEnabled, previ
     <nav className={styles.workspaceNav} aria-label="Organizer workspace">
       <a href="#workspace-today">Overview</a><a href="#dispatch-edit-title">Write an update</a>
       <a href="#dispatch-list-title">Manage updates</a><a href="#workspace-operations">Campaign operations</a>
-      <a href={previewMode ? "#workspace-today" : `/c/${encodeURIComponent(slug)}`} onClick={event=>{if(!mayDiscard()) event.preventDefault();else allowNavigation.current=true;}}>View campaign →</a>
+      <a href={previewMode ? "#workspace-today" : campaignHref} onClick={event=>{if(!mayDiscard()) event.preventDefault();else allowNavigation.current=true;}}>{localJournal ? "Preview campaign" : "View campaign"} →</a>
       <button className={styles.outline} type="button" disabled={previewMode || busy} onClick={()=>signOut()}>Sign out</button>
     </nav>
     <section id="workspace-today" className={styles.overview} aria-labelledby="workspace-title">
@@ -222,11 +227,11 @@ export function OrganizerStudio({ slug, organization, role, publicEnabled, previ
       <span className={styles.role}>{role}</span>
       <div className={styles.summaryGrid} aria-label="Season update overview">
         <div><span>Private drafts</span><strong>{loaded ? drafts : "—"}</strong><small>Ready for review</small></div>
-        <div><span>{publicEnabled ? "Published updates" : "In staging"}</span><strong>{loaded ? published : "—"}</strong><small>{publicEnabled ? "Public connection enabled" : "Public connection off"}</small></div>
+        <div><span>{publicEnabled ? "Published updates" : localJournal ? "Local preview updates" : "In staging"}</span><strong>{loaded ? published : "—"}</strong><small>{stagedStatus}</small></div>
         <div><span>Your permissions</span><strong className={styles.permission}>{canPublish ? "Write & publish" : "Write drafts"}</strong><small>{canPublish ? "Review each update before publishing" : "A publisher approves public updates"}</small></div>
       </div>
     </section>
-    {!publicEnabled && <p className={styles.notice}>Public connection off. Drafts and staged updates stay private.</p>}
+    {!publicEnabled && <p className={styles.notice}>{localJournal ? "Local journal preview connected. Published records appear only in the signed-in campaign preview. Drafts stay private; the public campaign is unchanged." : "Public connection off. Drafts and staged updates stay private."}</p>}
     {notice && <div className={styles.feedback} role="status" aria-live="polite" aria-atomic="true"><strong>Changes saved</strong><span>{notice}</span></div>}
     {error && <div role="alert" className={styles.error}>{error}</div>}
     {loadError && <div role="alert" className={styles.error}>{loadError} {loaded && "Previously loaded updates remain below."}
@@ -235,7 +240,7 @@ export function OrganizerStudio({ slug, organization, role, publicEnabled, previ
       <button type="button" className={styles.outline} disabled={busy || loading} onClick={()=>void refresh()}>Refresh updates</button></p>}
     <section className={styles.nextAction} aria-label="Recommended next action">
       <div><p className={styles.eyebrow}>Your next step</p><h2>{nextAction}</h2>
-        <p>{dirty ? "Your latest edits aren't saved yet. Review your wording, then save a private draft." : editing ? "Finish reviewing this update. Saving never publishes it." : nextDraft ? `“${nextDraft.title}” is private. Open it to review or revise before staging.` : "Create a short, accurate update about a real team milestone."}</p></div>
+        <p>{dirty ? "Your latest edits aren't saved yet. Review your wording, then save a private draft." : editing ? "Finish reviewing this update. Saving never publishes it." : nextDraft ? `“${nextDraft.title}” is private. Open it to review or revise before choosing a publication action.` : "Create a short, accurate update about a real team milestone."}</p></div>
       <button type="button" className={styles.nextActionButton} disabled={busy || loading || !loaded || uncertain} onClick={proceedNext}>{nextDraft && !dirty && !editing ? "Open saved draft" : "Continue editing"} <span aria-hidden="true">→</span></button>
     </section>
     <div className={styles.grid}>
@@ -262,32 +267,34 @@ export function OrganizerStudio({ slug, organization, role, publicEnabled, previ
           </div>
           <p className={styles.hint}><strong>Private by default.</strong> Saving creates a draft only. No update goes public automatically.</p>
         </form>
-        {preview && <article id="dispatch-preview" className={styles.preview} aria-label="Update preview"><small>{categories.find(c=>c.value===form.category)?.label}</small>
-          <h3>{form.title || "Your headline"}</h3><p>{form.summary || "Your update will appear here."}</p><small>Preview only · Not published</small></article>}
+        {preview && <section id="dispatch-preview" className={styles.preview} aria-label="Update preview">
+          <CampaignUpdateCard organization={organization} title={form.title || "Your headline"}
+            summary={form.summary || "Your update will appear here."} preview />
+        </section>}
       </section>
       <section className={styles.panel} aria-labelledby="dispatch-list-title" aria-busy={loading}>
         <div className={styles.panelHead}><div><p className={styles.eyebrow}>Season dispatch</p><h2 ref={listHeading} tabIndex={-1} id="dispatch-list-title">Your updates</h2></div>
           <button className={styles.outline} disabled={busy || loading} type="button" onClick={()=>{setConfirmation(null);void refresh();}}>{loading ? "Loading…" : "Refresh"}</button></div>
-        <p className={styles.panelSubline}>Review, edit, and stage your season updates.</p>
+        <p className={styles.panelSubline}>Review your saved drafts, preview them, and choose when to publish.</p>
         <div className={styles.listTools}>
           <label htmlFor="dispatch-filter">Show<select id="dispatch-filter" value={filter} onChange={event=>setFilter(event.target.value as Filter)}>
-            <option value="all">All updates</option><option value="draft">Drafts</option><option value="published">{publicEnabled ? "Published" : "In staging"}</option></select></label>
+            <option value="all">All updates</option><option value="draft">Drafts</option><option value="published">{publishedLabel}</option></select></label>
           <label htmlFor="dispatch-search">Find an update<input id="dispatch-search" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search your updates" /></label>
         </div>
         <div className={styles.entries}>{visible.map(entry=><article className={styles.entry} key={entry.id}>
-          <div className={styles.entryTop}><span className={entry.status === "published" ? styles.published : styles.draft}>{entry.status === "published" && !publicEnabled ? "In staging" : entry.status}</span>
+          <div className={styles.entryTop}><span className={entry.status === "published" ? styles.published : styles.draft}>{entry.status === "published" ? publishedLabel : "draft"}</span>
             <time dateTime={entry.updated_at}>Edited {updatedLabel(entry.updated_at)}</time></div>
           <h3>{entry.title}</h3><p>{entry.summary}</p>
-          <p className={styles.entryStatusDetail}>{entry.status === "draft" ? "Private · Not visible to supporters" : publicEnabled ? "Published · Eligible for public campaign display" : "Staging only · Not visible to supporters"}</p>
+          <p className={styles.entryStatusDetail}>{entry.status === "draft" ? "Private · Not visible to supporters" : publicEnabled ? "Published · Eligible for public campaign display" : localJournal ? "Local preview only · Not public" : "Staging only · Not visible to supporters"}</p>
           {confirmation?.id === entry.id ? <div className={styles.confirmation} role="group" aria-label="Confirm publication change">
-            <h4>{entry.status === "draft" ? publicEnabled ? "Publish this update?" : "Move this update to staging?" : "Unpublish this update?"}</h4>
-            <p>{entry.status === "draft" ? publicEnabled ? "This update will become eligible to appear on the public campaign." : "This saves a published version, but the public connection is switched off." : "This removes the update from published results and returns it to a private draft."}</p>
+            <h4>{entry.status === "draft" ? publicEnabled ? "Publish this update?" : localJournal ? "Publish to local preview?" : "Move this update to staging?" : "Unpublish this update?"}</h4>
+            <p>{entry.status === "draft" ? publicEnabled ? "This update will become eligible to appear on the public campaign." : localJournal ? "This update will appear in the campaign preview for signed-in organizers. It will not appear on the public site." : "This saves a published version, but the public connection is switched off." : "This removes the update from published results and returns it to a private draft."}</p>
             <div className={styles.entryActions}><button ref={confirmCancel} type="button" disabled={busy} className={styles.outline} onClick={closeConfirmation}>Cancel</button>
-              <button type="button" disabled={blocked} onClick={()=>void publication(entry)}>{entry.status === "draft" ? publicEnabled ? "Confirm publish" : "Confirm move to staging" : "Confirm unpublish"}</button></div>
+              <button type="button" disabled={blocked} onClick={()=>void publication(entry)}>{entry.status === "draft" ? publicEnabled ? "Confirm publish" : localJournal ? "Confirm publish to local preview" : "Confirm move to staging" : "Confirm unpublish"}</button></div>
           </div> : <div className={styles.entryActions}>
             {entry.status === "draft" && <button type="button" className={styles.outline} disabled={blocked} onClick={()=>{select(entry);document.getElementById("dispatch-edit-title")?.scrollIntoView({behavior:"smooth",block:"start"});}}>Review / edit<span className={styles.srOnly}> {entry.title}</span></button>}
             {canPublish && <button type="button" className={entry.status === "published" ? styles.outline : undefined} disabled={blocked} onClick={()=>setConfirmation(entry)}>
-              {entry.status === "draft" ? publicEnabled ? "Publish" : "Move to staging" : "Unpublish"}<span className={styles.srOnly}> {entry.title}</span></button>}
+              {entry.status === "draft" ? publishLabel : "Unpublish"}<span className={styles.srOnly}> {entry.title}</span></button>}
           </div>}
         </article>)}
         {!visible.length && <div className={styles.empty}>{loading ? "Loading your season updates…" : !loaded ? "Your updates are unavailable. Retry loading to continue." : entries.length ? "No updates match this search. Try another title or filter." : "Your first update starts here. Share a practice milestone, tournament moment, or community thank-you."}</div>}</div>
@@ -297,7 +304,7 @@ export function OrganizerStudio({ slug, organization, role, publicEnabled, previ
       <div className={styles.operationsHeading}>
         <div><p className={styles.eyebrow}>Campaign administration</p><h2 id="operations-title">Campaign operations</h2>
           <p>Workspace access and campaign services.</p></div>
-        <a href={previewMode ? "#workspace-today" : `/c/${encodeURIComponent(slug)}`} onClick={event=>{if(!mayDiscard()) event.preventDefault();else allowNavigation.current=true;}}>View campaign <span aria-hidden="true">→</span></a>
+        <a href={previewMode ? "#workspace-today" : campaignHref} onClick={event=>{if(!mayDiscard()) event.preventDefault();else allowNavigation.current=true;}}>{localJournal ? "Preview campaign" : "View campaign"} <span aria-hidden="true">→</span></a>
       </div>
       <div className={styles.operationsPrimary}>
         <div className={styles.operationsPrimaryCopy}>
@@ -306,8 +313,8 @@ export function OrganizerStudio({ slug, organization, role, publicEnabled, previ
           <p>Write, review, and organize team milestones from one private workspace.</p>
           <div className={styles.operationsFacts} aria-label="Current season communications status">
             <span><strong>{loaded ? drafts : "—"}</strong> Private drafts</span>
-            <span><strong>{loaded ? published : "—"}</strong> {publicEnabled ? "Published" : "In staging"}</span>
-            <span><strong>{stagedStatus}</strong> {publicEnabled ? "Review before sharing" : "Supporters cannot see staged updates"}</span>
+            <span><strong>{loaded ? published : "—"}</strong> {publishedLabel}</span>
+            <span><strong>{stagedStatus}</strong> {publicEnabled ? "Review before sharing" : localJournal ? "Public campaign unchanged" : "Supporters cannot see staged updates"}</span>
           </div>
         </div>
         <a className={styles.operationsAction} href="#dispatch-list-title">Manage updates <span aria-hidden="true">→</span></a>
