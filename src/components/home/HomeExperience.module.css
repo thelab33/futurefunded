@@ -2988,3 +2988,67 @@
     transform: none;
   }
 }
+
+
+/* FF F1.0 — Homepage prestige foundation. Scoped, optical-only. */
+@media (min-width: 960px) {
+  .page .hero {
+    background: radial-gradient(ellipse 68% 82% at 50% -8%, #2b4a5d 0%, #182f43 75%);
+  }
+  .page .hero h1 {
+    letter-spacing: -0.034em;
+    text-wrap: balance;
+  }
+  .page .hero-copy > p:not(.eyebrow) {
+    max-width: 670px;
+    margin-inline: auto;
+    text-wrap: pretty;
+  }
+  .page .hero-actions {
+    gap: 12px;
+  }
+}
+.page .action:focus-visible,
+.page .nav a:focus-visible {
+  outline-color: #c48e3d;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page .hero-copy { animation: none; }
+}
+
+/* FF F1.1 — scoped product proof and featured campaign finishing. */
+@media (min-width: 960px) {
+  .page .platform-window {
+    border-color: #b9c1c4;
+    box-shadow: 0 0 0 1px #f7f5ef8c, 0 18px 40px #061b2a2b;
+  }
+  .page .window-heading { background: #fffefd; }
+  .page .product-tabs button[aria-selected="true"] {
+    background: #f3efe6;
+    color: #142d42;
+  }
+  .page .campaign-photo {
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px #24394a12;
+  }
+  .page .campaign-story h3 { text-wrap: balance; }
+  .page .example-campaign {
+    min-height: 122px;
+    padding: 13px 15px;
+    border-color: #d4d5d0;
+    background: #fffefb;
+  }
+  .page .example-campaign > img {
+    height: 91px;
+    border-radius: 4px;
+  }
+  .page .example-campaign .action { min-height: 42px; }
+  .page .studio-link { min-height: 122px; }
+}
+.page .product-tabs button:focus-visible,
+.page .brand-tabs button:focus-visible { outline-color: #c48e3d; outline-offset: -3px; }
+.page .example-campaign .availability { color: #74521f; }
+@media (prefers-reduced-motion: reduce) {
+  .page .product-tabs button { transition: none; }
+}
