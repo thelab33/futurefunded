@@ -1,0 +1,5 @@
+.banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.4rem 1rem; padding:.65rem 1rem; border-block-end:1px solid #e8bb67; background:#142840; color:#faf9f6; font:400 .8125rem/1.5 system-ui,sans-serif; }
+.banner strong { color:#e8bb67; }
+.banner a { display:inline-flex; align-items:center; min-block-size:44px; color:#faf9f6; text-underline-offset:4px; }
+.banner a:focus-visible { outline:3px solid #e8bb67; outline-offset:3px; }
+@media (forced-colors:active) { .banner { border-color:CanvasText; background:Canvas; color:CanvasText; } .banner strong,.banner a { color:CanvasText; } .banner a:focus-visible { outline-color:Highlight; } }
