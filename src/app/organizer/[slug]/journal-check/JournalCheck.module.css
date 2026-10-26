@@ -1,0 +1,22 @@
+.page { min-height:100vh; padding:0 1rem 2rem; background:#f2efe8; color:#1b2e47; font:400 1rem/1.6 system-ui,sans-serif; }
+.page,.page * { box-sizing:border-box; }
+.shell { max-width:60rem; margin:auto; }
+.header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1.5rem; padding:1.25rem 0; border-bottom:1px solid #d8dce1; }
+.header a { color:#142840; font-weight:750; text-decoration:none; }
+.header span,.note { color:#526176; font-size:.8125rem; }
+.card { margin-top:1.5rem; padding:clamp(1.25rem,4vw,2rem); border:1px solid #d8dce1; border-radius:12px; background:#fffdfa; }
+.eyebrow { color:#74541e; font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.card h1 { margin:.5rem 0 1rem; font:400 clamp(1.875rem,4vw,2.5rem)/1.15 Georgia,serif; letter-spacing:-.03em; }
+.instruction { margin:0 0 1.25rem; padding:1rem; border-left:3px solid #e8bb67; background:#f2efe8; }
+.checks { margin:0; }
+.checks > div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem 1rem; padding:.7rem 0; border-bottom:1px solid #d8dce1; }
+.checks dt { color:#526176; }
+.checks dd { margin:0; font-weight:650; }
+.actions { display:flex; flex-wrap:wrap; gap:.625rem; margin:1.5rem 0; }
+.actions a,.actions button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.6rem .9rem; border:1px solid #8794a5; border-radius:7px; background:#fffdfa; color:#142840; font:650 .875rem/1.4 system-ui,sans-serif; text-decoration:none; cursor:pointer; }
+.actions a { border-color:#e8bb67; background:#e8bb67; }
+.page :is(a,button,summary,pre):focus-visible { outline:3px solid #165dcc; outline-offset:4px; }
+.card summary { padding:.6rem 0; min-height:44px; cursor:pointer; font-weight:650; }
+.card pre { padding:1rem; background:#f2efe8; overflow-wrap:anywhere; white-space:pre-wrap; font-size:.8125rem; }
+.note { margin:1.25rem 0 0; }
+@media(forced-colors:active) { .page,.card,.instruction,.card pre { background:Canvas; color:CanvasText; border-color:CanvasText; } .actions a,.actions button { background:ButtonFace; color:ButtonText; border-color:ButtonText; } .header a,.header span,.note,.eyebrow,.checks dt { color:CanvasText; } }
