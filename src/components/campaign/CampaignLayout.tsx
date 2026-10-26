@@ -4,6 +4,7 @@ import type { CampaignBranding } from "@/domain/campaigns/types";
 import { resolveCampaignBranding } from "@/components/campaign/campaign-branding";
 import styles from "@/components/campaign/Campaign.module.css";
 import finish from "./CampaignPanelsFinish.module.css";
+import shell from "./CampaignShellFinish.module.css";
 import localFont from "next/font/local";
 const campaignSans = localFont({
   src: "../home/fonts/dm-sans.woff2",
@@ -88,7 +89,7 @@ export function CampaignLayout({
       data-brand-surface={brand.surface}
       data-campaign-typography={branding?.typography ?? "editorial"}
       data-campaign-theme={brand.surface === "dark" ? "dark" : undefined}
-      className={`${styles.root} ${finish.campaign} ${campaignSans.variable} ${campaignDisplay.variable}`}
+      className={`${styles.root} ${finish.campaign} ${shell.shell} ${campaignSans.variable} ${campaignDisplay.variable}`}
       data-cleanroom-layout="c2"
       data-orbit-shell="c2"
       data-campaign-shell="c2"
@@ -102,11 +103,11 @@ export function CampaignLayout({
         Skip to campaign
       </a>
       {header}
-      <main id="campaign-main" tabIndex={-1} className={styles.main}>
+      <main id="campaign-main" tabIndex={-1} className={`${styles.main} ${shell.main}`}>
         {hero}
         {notice}
         <div
-          className={`${styles.composition} ${finish.panels}`}
+          className={`${styles.composition} ${finish.panels} ${shell.panels}`}
           data-cleanroom-composition="true"
           data-campaign-assembly="c2"
         >
@@ -120,8 +121,8 @@ export function CampaignLayout({
             {program}
           </div>
         </div>
-        {momentum}
         {chapters}
+        {momentum}
         {share}
       </main>
       {footer}

@@ -1,0 +1,26 @@
+/* Public campaign only. Preserve the existing grid and natural panel heights. */
+.shell {
+  --campaign-section-space: clamp(1.25rem, 2.2vw, 2rem);
+  --campaign-section-title: clamp(1.5rem, 2vw, 1.85rem);
+}
+.main > [data-orbit-restoration] { padding-block: var(--campaign-section-space); }
+.main > [data-orbit-restoration] h2 {
+  font-family: var(--campaign-font-display);
+  font-size: var(--campaign-section-title);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.main :where([id], [data-orbit-restoration], [data-community-relay]) {
+  scroll-margin-block-start: var(--campaign-header-offset, 6rem);
+}
+.panels > [data-orbit-region] { align-self: start; min-inline-size: 0; }
+.panels [data-orbit-region="story"] > section,
+.panels [data-orbit-region="program"] > section { padding-inline: var(--campaign-panel-inset); }
+.panels [data-orbit-region="story"] p,
+.panels [data-orbit-region="program"] p { text-wrap: pretty; }
+/* Keep the swipe hint aligned with the chapter title and rail. */
+.main > [data-orbit-restoration] > p {
+  max-inline-size: calc(var(--campaign-max) - 2 * var(--campaign-gutter));
+  margin-inline: auto;
+}
