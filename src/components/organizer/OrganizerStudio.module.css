@@ -161,3 +161,56 @@
 .peopleButtons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 @media(max-width:700px){.peopleGrant{grid-template-columns:minmax(0,1fr)}.peopleGrant button{justify-self:start}}
 @media(forced-colors:active){.peopleMember,.peopleConfirm{border:1px solid CanvasText}}
+
+
+/* Organizer Studio V1.1 — optical finish; visual-only overrides. */
+.page{
+  --os-canvas:#f1efe9;--os-paper:#fffefa;--os-field:#fffdfa;
+  --os-ink:#182e49;--os-muted:#526178;--os-line:#d9dfe3;
+  --os-strong-line:#8c9bb0;--os-selected:#edf2f7;
+  --os-shadow:0 1px 2px rgb(17 40 66 / 4%),0 18px 42px -30px rgb(17 40 66 / 32%);
+}
+.header{min-height:76px;padding-block:13px;border-bottom-color:#d2d9dc}
+.brand{letter-spacing:-.047em}
+.workspaceNav{gap:5px;min-height:54px}
+.workspaceNav a{border:1px solid transparent;border-radius:8px;letter-spacing:.005em}
+.workspaceNav a:first-child{border-color:#dae2e8;box-shadow:inset 0 -2px var(--os-blue)}
+.overview{padding-top:22px;gap:14px 22px}
+.overview h1{letter-spacing:-.05em}
+.role{border-color:#c7d5d0;background:#f1f7f1}
+.summaryGrid{border-color:#d6dfe2;border-radius:11px;box-shadow:0 8px 24px -22px rgb(17 40 66 / 35%)}
+.summaryGrid>div{padding-block:14px;padding-inline:20px;column-gap:13px}
+.summaryGrid strong{font-size:32px;letter-spacing:-.055em}
+.summaryGrid span{letter-spacing:.006em}
+.notice{border-left:3px solid #b89454;padding-block:9px}
+.nextAction{gap:16px;padding-block:12px 14px;margin-bottom:17px}
+.grid{gap:18px}
+.panel{padding:22px;border-color:#d9dee1;border-radius:11px;box-shadow:0 2px 3px rgb(18 39 65 / 2%),0 18px 40px -34px rgb(18 39 65 / 35%)}
+.panelHead{margin-bottom:13px;padding-bottom:13px}
+.panel h2,.operationsHeading h2{letter-spacing:-.04em}
+.panelSubline{margin-bottom:15px}
+.form,.loginForm{gap:11px}
+.form :is(input,select,textarea),.loginForm input,.listTools :is(input,select){border-color:#a0aab8;border-radius:8px;box-shadow:0 1px 1px rgb(18 39 65 / 2%)}
+.form :is(input,select,textarea):focus-visible,.loginForm input:focus-visible,.listTools :is(input,select):focus-visible{border-color:#315d8f;box-shadow:0 0 0 3px rgb(49 93 143 / 12%)}
+.form textarea{min-height:142px}
+.studio button,.loginForm button{border-radius:8px}
+.studio button:not(.outline):not(.link):not(:disabled){box-shadow:inset 0 1px 0 rgb(255 255 255 / 25%)}
+.listTools{margin-bottom:14px}
+.entries{gap:10px}
+.entry{position:relative;padding:15px 16px;border-color:#d9dfe3;border-radius:9px;background:#fffefc;box-shadow:0 8px 22px -24px rgb(18 39 65 / 35%)}
+.entry::before{content:'';position:absolute;inset-block:12px;inset-inline-start:0;width:2px;border-radius:0 2px 2px 0;background:#c0a06a}
+.entry h3{margin-top:10px;font-size:16px;line-height:1.35}
+.entry p{margin-bottom:10px}
+.entry .entryStatusDetail{padding-top:9px;margin-bottom:9px}
+.draft,.published,.saveState,.operationPending{border-radius:6px;letter-spacing:.015em}
+.confirmation{border-color:#aec0d0;box-shadow:inset 3px 0 0 #bc9858}
+.operations{margin-top:22px;padding-top:22px}
+.operationsPrimary{padding:17px 19px;border-radius:10px;box-shadow:0 8px 24px -24px rgb(18 39 65 / 30%)}
+.operationsSetupItem{padding-block:14px}
+.peopleMember{border-radius:9px;background:var(--os-paper)}
+@media(max-width:1000px){.panel{padding:19px}.summaryGrid>div{padding:14px}.grid{gap:16px}}
+@media(max-width:600px){.header{padding-block:15px}.overview{padding-top:19px}.summaryGrid>div{padding:13px 12px}.summaryGrid strong{font-size:28px}.panel{padding:17px}.entry{padding:14px}.operationsPrimary{padding:15px}}
+.page:global([data-theme='dark']),:global([data-theme='dark']) .page{--os-canvas:#132239;--os-paper:#1d324d;--os-field:#1d324d;--os-line:#52657e;--os-strong-line:#879bb5;--os-selected:#2b4668;--os-ink:#faf9f6;--os-muted:#c9d3df;--os-shadow:none}
+:global([data-theme='dark']) .entry,.page:global([data-theme='dark']) .entry{background:var(--os-paper);border-color:var(--os-line)}
+:global([data-theme='dark']) .role,.page:global([data-theme='dark']) .role{background:var(--os-selected);border-color:var(--os-line)}
+@media(forced-colors:active){.entry::before{background:CanvasText}.notice{border-left-color:CanvasText}.form :is(input,select,textarea):focus-visible{box-shadow:none}}
