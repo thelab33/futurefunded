@@ -1,2 +1,60 @@
-import Link from "next/link";
-export default function Home() { return <main style={{minHeight:"100vh",background:"#f4f2ec",color:"#18283d",padding:"min(9vw,100px) 24px",fontFamily:"system-ui"}}><div style={{maxWidth:860,margin:"auto"}}><p style={{letterSpacing:".2em",fontWeight:700,color:"#865f20"}}>FUTUREFUNDED · FLAGSHIP PLATFORM</p><h1 style={{fontFamily:"Georgia,serif",fontSize:"clamp(44px,6vw,80px)",letterSpacing:"-.055em",lineHeight:1.05,margin:"20px 0"}}>Fund the season.<br/>Back every athlete.</h1><p style={{fontSize:19,lineHeight:1.65,maxWidth:620}}>A premium fundraising experience and an effortless organizer workspace. One shared season fund. More opportunity for Austin youth basketball.</p><Link href="/c/connect-atx-elite" style={{display:"inline-block",marginTop:20,marginRight:16,padding:"17px 24px",background:"#a83f28",color:"white",borderRadius:9,fontWeight:700,textDecoration:"none"}}>Explore the campaign →</Link><Link href="/organizer-preview" style={{display:"inline-block",marginTop:20,padding:"17px 24px",background:"#18283d",color:"white",borderRadius:9,fontWeight:700,textDecoration:"none"}}>Explore Organizer Studio preview →</Link><p style={{fontSize:13,color:"#586779",marginTop:28}}>Campaign preview · Demonstration totals. Giving is not open yet.</p></div></main> }
+import {campaignCheckoutContext} from "@/server/donations/context";
+export const dynamic="force-dynamic";
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import { HomeExperience } from "@/components/home/HomeExperience";
+import { getCampaignCanonicalUrl } from "@/config/site";
+
+const homeSans = localFont({
+  src: "../components/home/fonts/dm-sans.woff2",
+  variable: "--font-ff-home-sans",
+  weight: "100 900",
+  display: "swap",
+});
+const homeDisplay = localFont({
+  src: [
+    {
+      path: "../components/home/fonts/dm-serif-display.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../components/home/fonts/dm-serif-display-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  variable: "--font-ff-home-display",
+  display: "swap",
+});
+export const metadata: Metadata = {
+  title: "FutureFunded | Branded fundraising for your community",
+  description:
+    "Branded fundraising for teams, schools, nonprofits, and community organizations. Explore campaign pages, sponsorship packages, sharing tools, and an organizer workspace preview.",
+  alternates: { canonical: "https://getfuturefunded.com/" },
+  openGraph: {
+    title: "FutureFunded | Your brand. Your fundraising.",
+    description:
+      "Bring your campaign, sponsors, and community together. Your identity up front. A clear plan behind every ask.",
+    url: "https://getfuturefunded.com/",
+    type: "website",
+    images: [
+      {
+        url: "https://getfuturefunded.com/media/futurefunded/home/school.webp",
+        alt: "Illustrative school campaign imagery: books, pencils, and a classroom globe",
+      },
+    ],
+  },
+};
+export default async function Home() {
+  const checkout=await campaignCheckoutContext("connect-atx-elite");
+  return (
+    <div className={`${homeSans.variable} ${homeDisplay.variable}`}>
+      <HomeExperience
+        canonicalCampaignUrl={getCampaignCanonicalUrl("connect-atx-elite")}
+        year={2026}
+        givingOpen={checkout.ready&&checkout.mode==="live"}
+      />
+    </div>
+  );
+}
